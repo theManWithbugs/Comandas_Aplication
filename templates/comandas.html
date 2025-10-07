@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Impressão de Comanda</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        input, button { padding: 10px; margin: 5px; font-size: 16px; }
+    </style>
+</head>
+  <body>
+      <h2>Impressão de Comanda</h2>
+      <input type="text" id="texto" placeholder="Digite o texto da comanda" size="40">
+      <button onclick="imprimir()">Imprimir</button>
+
+      <p id="resposta"></p>
+
+      <script>
+          function imprimir() {
+              const texto = document.getElementById('texto').value;
+              fetch(`/imprimir/?texto=${encodeURIComponent(texto)}`)
+                  .then(r => r.json())
+                  .then(d => document.getElementById('resposta').innerText = d.mensagem)
+                  .catch(() => alert('Erro ao imprimir'));
+          }
+      </script>
+  </body>
+</html>
